@@ -220,7 +220,7 @@ required for NextUI.
 | `image_device` | `/dev/disk5` (read-only geometry source) |
 | `image_size_mib` | `488156` (a 512GB card) |
 | `image_output` | `dist/rp-nova.img` |
-| `remote_assets` | Obtainium APK `v1.7.1` -> `APKs/Obtainium.apk`; Obtainium Emulation Pack `v8.0.1` -> `Obtainium/obtainium-emulation-pack-v8.0.1.json` |
+| `remote_assets` | Obtainium APK `v1.7.5` -> `APKs/Obtainium.apk`; Obtainium Emulation Pack `v8.2.0` -> `Obtainium/obtainium-emulation-pack-v8.2.0.json` |
 | `local_files` | `ansible/files/rp-nova/tailscale.json` -> `Obtainium/tailscale.json`; `nova-display-calibration.json` and `o2p-tweaks.json` -> `Obtainium/` |
 | `local_dirs` | none |
 
