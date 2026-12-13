@@ -270,6 +270,13 @@ Evidence is appended under `.omo/evidence/` (gitignored). No test writes a block
 fixtures use tiny non-copyrighted placeholder bytes - never real ROMs, BIOS files, or
 other copyrighted assets.
 
+Shell style in `tests/` and `container/build-image.sh` is gated by `shellcheck` (`task
+lint`). The scripts run under `set -euo pipefail`, so never pipe into `grep -q`/`grep -m`:
+the early exit makes the upstream producer die of SIGPIPE and `pipefail` then reports a
+false failure (shellcheck SC2337). Capture into a variable or command substitution and
+feed grep a here-string instead - `grep -q 'x' <<<"$out"` or
+`[[ -n "$(find ...)" ]]`.
+
 ### Commit and co-author convention
 Follow the Global Rules: work on a conventional feature branch based on current `main`,
 use conventional commits, and keep changes focused. End commits authored on the user's

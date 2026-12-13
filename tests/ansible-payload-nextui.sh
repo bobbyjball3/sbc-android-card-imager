@@ -27,7 +27,7 @@ uv run ansible-playbook ansible/build.yml --tags payload \
 
 echo "==> Asserting NextUI card contract"
 [ -f "$PAYLOAD/MinUI.zip" ] || fail "MinUI.zip missing"
-head -c 2 "$PAYLOAD/MinUI.zip" | grep -q $'PK' || fail "MinUI.zip not a zip"
+[[ "$(head -c 2 "$PAYLOAD/MinUI.zip")" == "PK" ]] || fail "MinUI.zip not a zip"
 [ ! -e "$PAYLOAD/em_ui.sh" ] || fail "em_ui.sh should not exist"
 
 for pak in "Tools/tg5040/Grout.pak" "Tools/tg5040/Tailscale.pak" "Tools/tg5040/Central Scrutinizer.pak"; do
@@ -41,7 +41,7 @@ done
 [ -x "$PAYLOAD/Tools/tg5040/Grout.pak/grout" ] || fail "Grout/grout not executable"
 [ -x "$PAYLOAD/Tools/tg5040/Central Scrutinizer.pak/central-scrutinizer" ] || fail "CS/central-scrutinizer not executable"
 
-! find "$PAYLOAD" -name authkey -o -name loginserver | grep -q . || fail "authkey/loginserver found"
+[[ -z "$(find "$PAYLOAD" \( -name authkey -o -name loginserver \))" ]] || fail "authkey/loginserver found"
 [ ! -e "$PAYLOAD/.system" ] || fail ".system extracted"
 
 echo "OK: NextUI card contract"
@@ -128,8 +128,9 @@ ACTUAL_BYTES=$(stat -f%z "$IMAGE" 2>/dev/null || stat -c%s "$IMAGE" 2>/dev/null)
 EXPECTED_BYTES=$((SIZE_MIB * 1024 * 1024))
 [ "$ACTUAL_BYTES" -eq "$EXPECTED_BYTES" ] || fail "bad image size"
 
-docker run --rm --privileged -v "$OUTDIR:/out" --entrypoint sfdisk sbc-imager-builder:local -d /out/nextui.img | grep -Eq 'start=[[:space:]]*2048([[:space:],]|$)' || fail "bad MBR start"
-docker run --rm --privileged -v "$OUTDIR:/out" --entrypoint sfdisk sbc-imager-builder:local -d /out/nextui.img | grep -Eq '(Id=|type=)[[:space:]]*7([[:space:],]|$)' || fail "bad MBR type"
+sfdisk_out=$(docker run --rm --privileged -v "$OUTDIR:/out" --entrypoint sfdisk sbc-imager-builder:local -d /out/nextui.img)
+grep -Eq 'start=[[:space:]]*2048([[:space:],]|$)' <<<"$sfdisk_out" || fail "bad MBR start"
+grep -Eq '(Id=|type=)[[:space:]]*7([[:space:],]|$)' <<<"$sfdisk_out" || fail "bad MBR type"
 docker run --rm --privileged -v "$OUTDIR:/out" --entrypoint fsck.exfat sbc-imager-builder:local -n /out/nextui.img >/dev/null || true
 
 echo "==> All assertions passed"
