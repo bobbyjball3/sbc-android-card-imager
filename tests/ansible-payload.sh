@@ -204,8 +204,8 @@ assert_payload_tree() {
     digest=$(sha256_of "$root/$rel")
     echo "PASS file $rel: $size bytes sha256=$digest"
   done <<'FILES'
-APKs/Obtainium.apk 27194505
-Obtainium/obtainium-emulation-pack-v8.0.1.json 78201
+APKs/Obtainium.apk 34089646
+Obtainium/obtainium-emulation-pack-v8.2.0.json 93931
 Obtainium/tailscale.json 383
 Obtainium/nova-display-calibration.json 413
 Obtainium/o2p-tweaks.json 380

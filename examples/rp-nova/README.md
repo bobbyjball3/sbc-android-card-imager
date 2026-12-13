@@ -21,8 +21,8 @@ archive, and three local Obtainium import files:
 
 | Item | Pin | Card destination | Size | SHA-256 | License |
 | --- | --- | --- | --- | --- | --- |
-| Obtainium APK | `ImranR98/Obtainium` tag `v1.7.1`, asset `app-arm64-v8a-release.apk` | `APKs/Obtainium.apk` | 27,194,505 bytes | `04dfd02c56dae8d5271d2d402977e1b07c8eeffb313df054a13e71b75b8b8a26` | GPL-3.0 |
-| Obtainium Emulation Pack | `RJNY/Obtainium-Emulation-Pack` tag `v8.0.1`, asset `obtainium-emulation-pack-v8.0.1.json` | `Obtainium/obtainium-emulation-pack-v8.0.1.json` | 78,201 bytes | `c2170687b07881f5891fe9751903c13c31b80de506bd41b718f99abb45592169` | Unlicense |
+| Obtainium APK | `ImranR98/Obtainium` tag `v1.7.5`, asset `app-arm64-v8a-release.apk` | `APKs/Obtainium.apk` | 34,089,646 bytes | `dd80da62348d5ad57a8d53ef4247f90d4f58c396a4ab797218ca3eb6d3b96918` | GPL-3.0 |
+| Obtainium Emulation Pack | `RJNY/Obtainium-Emulation-Pack` tag `v8.2.0`, asset `obtainium-emulation-pack-v8.2.0.json` | `Obtainium/obtainium-emulation-pack-v8.2.0.json` | 93,931 bytes | `d489b5479acf96ac539be7f795b24c44ffacd7fe8161705c18532dd90c3bb683` | Unlicense |
 | Tailscale import | local `ansible/files/rp-nova/tailscale.json` | `Obtainium/tailscale.json` | 383 bytes | `965cb8f0afb48f7dfee57099ccaa43f00c9ef50e16c50fd4a90f1cab0286fcd4` | n/a |
 | Nova Display Calibration import | local `ansible/files/rp-nova/nova-display-calibration.json` | `Obtainium/nova-display-calibration.json` | 413 bytes | `75e21c6f82227da16876021367b5e9de7fafcb09d66eaa3ba4dd2c7e69310651` | n/a |
 | O2P Tweaks import | local `ansible/files/rp-nova/o2p-tweaks.json` | `Obtainium/o2p-tweaks.json` | 380 bytes | `d949f2255345d48d3726bc2d67a9afce6dea68c650c3de03d938ad10e8c2eb4e` | n/a |
@@ -203,7 +203,7 @@ overwrites the whole card.
 1. Install Obtainium from `APKs/Obtainium.apk` on the device (or install your
    own Obtainium build).
 2. Open Obtainium, choose **Import/Export**, then **Import from file**.
-3. Import `Obtainium/obtainium-emulation-pack-v8.0.1.json` to add the emulation
+3. Import `Obtainium/obtainium-emulation-pack-v8.2.0.json` to add the emulation
    app pack.
 4. Import `Obtainium/tailscale.json` to add
    `com.tailscale.ipn` from `tailscale/tailscale-android`.
