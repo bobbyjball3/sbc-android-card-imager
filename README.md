@@ -98,6 +98,10 @@ uv run ansible-playbook ansible/build.yml \
 task image DEVICE=trimui-brick IMAGE_DEVICE=/dev/diskN
 task image DEVICE=trimui-brick SIZE_MIB=8192
 
+# 2c. Size the image from the real card and name its exFAT volume. LABEL is
+#     1-11 characters (exFAT limit) and defaults to the device vars value.
+task image DEVICE=rp-nova IMAGE_DEVICE=/dev/diskN LABEL=SBC_ANDROID
+
 # 3. Write the image to your SD card. This is the ONLY write path - the tool
 #    itself never touches a device. See "Write the image" below.
 sudo dd if=dist/<device>.img of=/dev/rdiskN bs=4m
@@ -143,7 +147,9 @@ uv run ansible-playbook ansible/build.yml \
   writes the device. A non-empty `image_device` wins over `image_size_mib`;
   pass `-e image_device=` to force the explicit size instead.
 - **Label.** `image_label` is the exFAT volume label, 1-11 characters. Change
-  it in `ansible/vars/<device>.yml` or with `-e image_label=MYLABEL`.
+  it in `ansible/vars/<device>.yml`, pass `LABEL=MYLABEL` to `task image` or
+  `task deploy` (so `deploy` also defaults to `/Volumes/MYLABEL`), or use the
+  raw playbook flag `-e image_label=MYLABEL`.
 
 ## Write the image
 
@@ -187,6 +193,9 @@ diskutil eraseDisk exFAT NOVA /dev/diskN    # N = the card's whole disk
 # 2. Stage and copy onto the mounted card. Defaults to /Volumes/<image_label>,
 #    so /Volumes/NOVA for rp-nova; override with DEPLOY_TARGET=/Volumes/OTHER.
 task deploy DEVICE=rp-nova
+
+# Same, onto a card formatted with a different label.
+task deploy DEVICE=rp-nova LABEL=SBC_ANDROID
 ```
 
 `task deploy` stages the payload (the same tree the image contains, including

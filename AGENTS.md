@@ -218,13 +218,18 @@ wrap are:
 - `setup` - `uv sync --all-groups` and install pre-commit hooks
 - `container` - `docker build -t sbc-imager-builder:local .`
 - `image` - `uv run ansible-playbook ansible/build.yml -e device=<DEVICE>` (the full
-  staged build; `--tags payload` collects the payload only). `DEVICE`, `SIZE_MIB`, and
-  `IMAGE_DEVICE` are optional Task variables; when set, `SIZE_MIB`/`IMAGE_DEVICE` are
-  passed through and the device vars decide otherwise.
+  staged build; `--tags payload` collects the payload only). `DEVICE`, `SIZE_MIB`,
+  `IMAGE_DEVICE`, and `LABEL` are optional Task variables; when set,
+  `SIZE_MIB`/`IMAGE_DEVICE`/`LABEL` are passed through as `-e image_size_mib`,
+  `-e image_device`, and `-e image_label`, and the device vars decide otherwise. `LABEL`
+  is the 1-11 character exFAT volume name (`task image ... LABEL=SBC_ANDROID`), so a
+  non-default card name needs no raw `-e image_label=` on the command line.
 - `deploy` - stage the Cannoli payload, then copy it onto an already-mounted card:
   `uv run ansible-playbook ansible/build.yml --tags payload,deploy -e device=<DEVICE>
   -e image_device= -e deploy_enabled=true` (add `-e deploy_target=/Volumes/<label>` to
-  override the default `/Volumes/<image_label>`). No container, no image. Overlay-only.
+  override the default `/Volumes/<image_label>`; `LABEL` sets `image_label`, so
+  `task deploy ... LABEL=SBC_ANDROID` looks for `/Volumes/SBC_ANDROID`). No container, no
+  image. Overlay-only.
 - `lint` - `shellcheck container/build-image.sh tests/*.sh` and
   `uv run ansible-lint ansible/`
 - `validate` - syntax-check the playbook for `rp-nova` and `trimui-brick`
