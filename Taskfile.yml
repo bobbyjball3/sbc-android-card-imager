@@ -4,6 +4,7 @@ vars:
   DEVICE: '{{.DEVICE | default "rp-nova"}}'
   SIZE_MIB: '{{.SIZE_MIB | default ""}}'
   IMAGE_DEVICE: '{{.IMAGE_DEVICE | default ""}}'
+  LABEL: '{{.LABEL | default ""}}'
   DEPLOY_TARGET: '{{.DEPLOY_TARGET | default ""}}'
   # Absolute, derived from the Taskfile's own location, so staging and the
   # container mount resolve the same directory no matter where task is run.
@@ -51,7 +52,9 @@ tasks:
       - >-
         uv run ansible-playbook ansible/build.yml
         -e device={{.DEVICE}}
-        {{if .SIZE_MIB}}-e image_size_mib={{.SIZE_MIB}}{{end}} {{if .IMAGE_DEVICE}}-e image_device={{.IMAGE_DEVICE}}{{end}}
+        {{if .SIZE_MIB}}-e image_size_mib={{.SIZE_MIB}}{{end}}
+        {{if .IMAGE_DEVICE}}-e image_device={{.IMAGE_DEVICE}}{{end}}
+        {{if .LABEL}}-e image_label={{.LABEL}}{{end}}
         -e payload_dir={{.PAYLOAD_DIR}}
         -e dist_dir={{.DIST_DIR}}
         -e image_output={{.DIST_DIR}}/{{.DEVICE}}.img
@@ -64,6 +67,7 @@ tasks:
         -e device={{.DEVICE}}
         -e image_device=
         -e deploy_enabled=true
+        {{if .LABEL}}-e image_label={{.LABEL}}{{end}}
         {{if .DEPLOY_TARGET}}-e deploy_target={{.DEPLOY_TARGET}}{{end}}
         -e payload_dir={{.PAYLOAD_DIR}}
         -e dist_dir={{.DIST_DIR}}
