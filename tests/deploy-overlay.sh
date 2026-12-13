@@ -46,7 +46,7 @@ deploy "$CARD" "$TMP/deploy.log" || {
 echo "==> Asserting the payload landed (including shaders and overlays)"
 [ -d "$CARD/Cannoli" ] || fail "Cannoli missing"
 [ -f "$CARD/APKs/Obtainium.apk" ] || fail "APKs/Obtainium.apk missing"
-[ -f "$CARD/Obtainium/obtainium-emulation-pack-v8.0.1.json" ] || fail "emulation pack missing"
+[ -f "$CARD/Obtainium/obtainium-emulation-pack-v8.2.0.json" ] || fail "emulation pack missing"
 [ -f "$CARD/Obtainium/nova-display-calibration.json" ] || fail "Nova Calibration import missing"
 [ -f "$CARD/Obtainium/o2p-tweaks.json" ] || fail "O2P Tweaks import missing"
 [ -f "$CARD/Cannoli/Config/settings.json" ] || fail "settings marker missing"
