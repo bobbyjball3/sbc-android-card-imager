@@ -127,7 +127,7 @@ assert_payload_tree() {
   else
     echo "PASS RGC overlays: 29 dirs, 32 PNGs"
   fi
-  if find "$root/Cannoli/Overlays" -type f ! -name '*.png' | grep -q .; then
+  if grep -q . <<<"$(find "$root/Cannoli/Overlays" -type f ! -name '*.png')"; then
     echo "FAIL RGC overlays: found non-PNG overlay files" >&2
     rc=1
   fi
@@ -166,7 +166,7 @@ assert_payload_tree() {
       rc=1
     fi
   done
-  if find "$root/Cannoli/Shaders" -type f \( -name '*.slang' -o -name '*.slangp' \) | grep -q .; then
+  if grep -q . <<<"$(find "$root/Cannoli/Shaders" -type f \( -name '*.slang' -o -name '*.slangp' \))"; then
     echo "FAIL RGC shaders: Slang files present (Cannoli purges them)" >&2
     rc=1
   fi

@@ -170,9 +170,9 @@ sfdisk_out=$("${sfdisk_cmd[@]}" 2>&1) || sfdisk_rc=$?
 emit "$sfdisk_out"
 log "sfdisk exit code: $sfdisk_rc"
 [ "$sfdisk_rc" -eq 0 ] || fail "sfdisk exited $sfdisk_rc"
-printf '%s\n' "$sfdisk_out" | grep -Eq 'start=[[:space:]]*2048([[:space:],]|$)' ||
+grep -Eq 'start=[[:space:]]*2048([[:space:],]|$)' <<<"$sfdisk_out" ||
     fail "MBR partition does not start at LBA 2048"
-printf '%s\n' "$sfdisk_out" | grep -Eq '(Id=|type=)[[:space:]]*7([[:space:],]|$)' ||
+grep -Eq '(Id=|type=)[[:space:]]*7([[:space:],]|$)' <<<"$sfdisk_out" ||
     fail "MBR partition is not type 7 (exFAT)"
 log "MBR OK: start=2048, type=7"
 
@@ -207,7 +207,7 @@ fsck_out=$("${fsck_cmd[@]}" 2>&1) || fsck_rc=$?
 emit "$fsck_out"
 log "fsck exit code: $fsck_rc"
 [ "$fsck_rc" -eq 0 ] || fail "fsck.exfat exited $fsck_rc"
-printf '%s\n' "$fsck_out" | grep -qi 'clean' ||
+grep -qi 'clean' <<<"$fsck_out" ||
     fail "fsck.exfat did not report the filesystem clean"
 log "fsck OK: filesystem clean"
 
@@ -280,7 +280,7 @@ mount_out=$("${mount_cmd[@]}" 2>&1) || mount_rc=$?
 emit "$mount_out"
 log "mount check exit code: $mount_rc"
 [ "$mount_rc" -eq 0 ] || fail "mounted content check exited $mount_rc"
-printf '%s\n' "$mount_out" | grep -q 'MOUNT-CONTENT-OK' ||
+grep -q 'MOUNT-CONTENT-OK' <<<"$mount_out" ||
     fail "mounted content check did not complete"
 log "mount content OK"
 
@@ -296,7 +296,7 @@ loops_out=$("${loops_cmd[@]}" 2>&1) || loops_rc=$?
 emit "$loops_out"
 log "losetup -a exit code: $loops_rc"
 [ "$loops_rc" -eq 0 ] || fail "losetup -a exited $loops_rc"
-if printf '%s\n' "$loops_out" | grep -F "$IMAGE_NAME" >/dev/null; then
+if grep -F "$IMAGE_NAME" <<<"$loops_out" >/dev/null; then
     fail "loop device leaked for $IMAGE_NAME"
 fi
 log "no loop device references $IMAGE_NAME"
